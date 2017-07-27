@@ -36,22 +36,16 @@ new_dict = {
 
 old_keys = old_dict.keys()   &emsp;&emsp;&emsp;&emsp;             # 找到old_dict中所有的key<br>
 old_set = set(old_keys)      &emsp;&emsp;&emsp;&emsp;             # 将old_dict中所有的key转换为元素<br>
-old_set = set(old_dict.keys())&emsp;&emsp;&emsp;&emsp;              # 以上两句的简写<br>
-old_v = set(old_dict.values())&emsp;&emsp;&emsp;&emsp;              # 找到old_dict中所有的values转换为元素<br>
+old_set = set(old_dict.keys())&emsp;&emsp;&emsp;&emsp;            # 以上两句的简写<br>
 
 new_keys = new_dict.keys()&emsp;&emsp;&emsp;&emsp;                # 找到new_dict中所有的key<br>
 new_set = set(new_keys)&emsp;&emsp;&emsp;&emsp;                   # 将new_dict中所有的key转换为元素<br>
 new_set = set(new_dict.keys())&emsp;&emsp;&emsp;&emsp;              # 以上两句的简写<br>
-new_v = set(new_dict.values())&emsp;&emsp;&emsp;&emsp;              # 找到new_dict中所有的values转换为元素<br>
 
 remove_set = old_set.difference(new_set)&emsp;&emsp;&emsp;&emsp;    # 找到需要删除的 old_set中存在的，new_set中不存在的<br>
-remove_v = old_v.difference(new_v)&emsp;&emsp;&emsp;&emsp;          # 找到需要删除的 old_v中存在的，new_v中不存在的<br>
 
 add_set = new_set.difference(old_set)&emsp;&emsp;&emsp;&emsp;       # 找到需要增加的 new_set中存在的，old_set中不存在的<br>
-add_v = new_v.difference(old_v)&emsp;&emsp;&emsp;&emsp;             # 找到需要删除的 new_v中存在的，old_v中不存在的<br>
 
 update_set = old_set.intersection(new_set)&emsp;&emsp;&emsp;&emsp;  # 找到两个中相同的<br>
-update_v = old_set.intersection(new_v)&emsp;&emsp;&emsp;&emsp;      # 找到两个中相同的<br>
 
 print(old_set, new_set, remove_set, add_set, update_set)<br>
-print(old_v)<br>print(new_v)
