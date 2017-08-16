@@ -1,0 +1,58 @@
+USER_LOGIN = {"IS_LOGIN": False}
+
+
+def outer(func):
+    def inner(*args, **kwargs):
+        if USER_LOGIN["IS_LOGIN"]:
+            func()
+            return func
+        else:
+            print("请登录")
+    return inner
+
+
+@outer
+def order():
+    print("欢迎%s登陆" % USER_LOGIN["current"])
+
+
+@outer
+def index():
+    print("欢迎%s登陆" % USER_LOGIN["current"])
+
+
+def register(user, pwd):
+    f = open("db1", "a")
+    temp = '\n' + user + '|' + pwd
+    f.write(temp)
+    f.close()
+    main()
+
+
+def login(user, pwd):
+    f = open("db1", "r")
+    for line in f:
+        line_list = line.strip().split("|")
+        if line_list[0] == user and line_list[1] == pwd:
+            USER_LOGIN["IS_LOGIN"] = True
+            USER_LOGIN["current"] = user
+            index()
+
+
+def main():
+    while True:
+        t = input("1进入主页；2登陆；3注册")
+        if t == "1":
+            index()
+        elif t == "2":
+            username = input("请输入账号")
+            password = input("请输入密码")
+            login(username, password)
+        elif t == "3":
+            username = input("请输入账号")
+            password = input("请输入密码")
+            print("注册成功")
+            register(username, password)
+
+
+main()
